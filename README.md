@@ -7,7 +7,7 @@ A local dashboard for Bambu Lab A1 printers with a TV display, camera, print his
 Use Node.js 20 or newer and npm on a computer that can reach the printer. Windows is the primary development platform.
 
 1. Clone this repository and open its folder.
-2. Copy `.env.example` to `.env` and enter the printer IP, serial number and LAN access code. Keep this file private.
+2. Copy `.env.example` to `.env` and enter the printer IP, serial number and LAN access code. Keep this file private. [Find these values on your printer](#find-your-a1-access-code).
 3. Install the dependencies and start the server.
 
 ```sh
@@ -18,6 +18,32 @@ npm start
 Open the [dashboard](http://127.0.0.1:4000) or [TV display](http://127.0.0.1:4000/tv.html) on the monitor computer. Run `npm test` for isolated tests. Restart after changing environment variables.
 
 **Privacy notice.** The local interface has no authentication. Keep the default loopback binding. Timelapse recording is enabled during active prints by default. You can disable it in Settings. The optional AI model is downloaded separately. No camera or business data is needed to run the tests.
+
+## Find your A1 access code
+
+On the **printer touchscreen**, tap **Setting** on the bottom row. Use the down arrow to find **LAN Only Mode** (usually page 3). Tap the row to see **Access Code** and **IP**.
+
+![A1 home screen with Setting highlighted, then LAN Only Mode on page 3 and the Access Code and IP fields](docs/a1-access.svg)
+
+If the code is hidden, you may need to turn on **LAN Only Mode**. Read the printer's prompt first. Enabling it disconnects the printer from Bambu Cloud and signs it out of your account.
+
+Return to **Settings** and open **Device** (usually page 2). Copy **Printer SN**. The separate AMS SN belongs to the filament system.
+
+<img src="docs/a1-serial.svg" width="650" alt="Select Device on page 2 of Settings and copy Printer SN from the Device screen">
+
+### Enter the details on your computer
+
+The illustrations use masked values and an example IP. Replace the placeholders in your local `.env` with the values from **your printer**.
+
+| Printer screen | Field in `.env` |
+| --- | --- |
+| Access Code | `PRINTER_ACCESS_CODE` |
+| IP | `PRINTER_IP` |
+| Printer SN | `PRINTER_SERIAL` |
+
+Save the file and start or restart the monitor. Look for **Connected** on the dashboard. The TV pairing code is separate. Keep the printer access code out of screenshots, issues and commits.
+
+For photos of the menus, see the A1 and A1 Mini section of [SimplyPrint's illustrated guide](https://help.simplyprint.io/en/article/connecting-bambu-lab-printers-to-simplyprint-xqlhtd/) and [Polar Cloud's access code walkthrough](https://polar3d.exceedlms.com/student/activity/2195356-find-your-bambu-lab-printer-s-ip-address). Page numbers can vary by firmware.
 
 ## Printer and network
 
