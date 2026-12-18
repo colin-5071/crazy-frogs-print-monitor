@@ -2,7 +2,7 @@
 
 A local dashboard for Bambu Lab A1 printers with a TV display, camera, print history, cost estimates and order tracking. The monitor reads printer reports and never sends print controls. This is an independent community project.
 
-[Quick start](#quick-start) | [Find your printer access code](#find-your-a1-access-code)
+[Quick start](#quick-start) | [Website gallery](#website-gallery) | [Find your printer access code](#find-your-a1-access-code)
 
 ## Live print screenshots
 
@@ -17,6 +17,18 @@ These screenshots show the same Bambu Lab A1 print at 16%, on layer 22 of 249. T
 The dashboard shows fan speeds, temperature history and AMS Lite slots alongside the camera. The amber inspection alert prompts a visual check. It does not confirm a failed print.
 
 ![Connected dashboard with a live camera, temperature graph, filament changes, AMS Lite colours and an inspection alert](docs/dashboard-live.png)
+
+## Website gallery
+
+These ten screens show the monitor before records are added. The forms are open so you can see what each section tracks. Select any screenshot to enlarge it.
+
+| Print management | Workshop tools |
+| --- | --- |
+| **Print history**<br>Filter jobs by name, result or month and export a CSV.<br><br>[![Print history screen](docs/print-history.png)](docs/print-history.png) | **Filament**<br>Track spool weights, suppliers and purchase prices.<br><br>[![Filament screen](docs/filament.png)](docs/filament.png) |
+| **Analytics**<br>Review print hours, success rates, expenses and waste.<br><br>[![Analytics screen](docs/analytics.png)](docs/analytics.png) | **Products**<br>Add a price, stock count and model preview.<br><br>[![Products screen](docs/products.png)](docs/products.png) |
+| **Orders**<br>Track quantities, costs, order status and due dates.<br><br>[![Orders screen](docs/orders.png)](docs/orders.png) | **Customers**<br>Save contact details and view past purchases.<br><br>[![Customers screen](docs/customers.png)](docs/customers.png) |
+| **Timelapses**<br>Play or download recordings after encoding finishes.<br><br>[![Timelapses screen](docs/timelapses.png)](docs/timelapses.png) | **Maintenance**<br>Set service reminders by date or print hours.<br><br>[![Maintenance screen](docs/maintenance.png)](docs/maintenance.png) |
+| **Calculator**<br>Estimate costs, selling prices and break-even quantities.<br><br>[![Calculator screen](docs/calculator.png)](docs/calculator.png) | **Settings**<br>Choose a theme, dashboard widgets and recording preferences.<br><br>[![Settings screen](docs/settings.png)](docs/settings.png) |
 
 ## Quick start
 
