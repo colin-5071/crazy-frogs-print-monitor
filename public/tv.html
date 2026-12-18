@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crazy Frogs · TV</title>
+<link rel="icon" href="/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09141c;color:#f1f7fa;font:500 2.5vmin/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{height:100vh;padding:4vmin 5vmin;display:grid;grid-template-rows:auto auto 1fr auto;gap:3vmin}
+header,.brand,.actions,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:2vmin}
+.brand{font-weight:700;font-size:3.5vmin}
+.brand img{width:6vmin}
+button,a{background:#203440;color:inherit;font:inherit;text-decoration:none;border:0;padding:1vmin 2vmin;border-radius:1vmin;cursor:pointer}
+button:hover,a:hover,:focus-visible{outline:3px solid #53edaf}
+#status{color:#57edb0}
+#status.warn{color:#ffc579}
+h1{margin:0;font-size:5vmin;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+section{display:grid;grid-template-columns:1.7fr 1fr;gap:3vmin;min-height:0}
+figure,aside,footer{margin:0;border-radius:2vmin;background:#142531;overflow:hidden}
+figure{position:relative;background:#060c11 url(printer.svg) center/auto 78% no-repeat}
+#camera{position:absolute;inset:0}
+#camera img{width:100%;height:100%;object-fit:contain;background:#060c11}
+#caption{position:absolute;bottom:2vmin;left:2vmin;padding:.7vmin 1.5vmin;background:#081620df;border-radius:1vmin;font-size:2.2vmin}
+aside{padding:3vmin 4vmin;display:flex;flex-direction:column;justify-content:space-evenly}
+small{font-size:2.6vmin;color:#aec5d3;display:block}
+strong{display:block;font-size:5vmin}
+#pct{font-size:10vmin;color:#57edb0;letter-spacing:-.4vmin}
+.track{background:#304753;border-radius:2vmin;overflow:hidden}
+#fill{height:1.6vmin;background:#57edb0;width:0;transition:width .6s}
+footer{padding:2.6vmin 4vmin}
+footer strong{font-size:4.1vmin}
+time{white-space:nowrap}
+:fullscreen .actions{opacity:0}
+:fullscreen .actions:hover,:fullscreen .actions:focus-within{opacity:1}
+@media(max-aspect-ratio:6/5){
+section{grid-template-columns:1fr;grid-template-rows:1fr auto}
+aside{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:2vmin}
+#pct{font-size:6vmin}
+footer{flex-wrap:wrap}
+header{flex-wrap:wrap}
+}
+#caption:empty{display:none}figure.idle{background-image:none}#job{min-height:1.2em}</style>
+<main>
+<header><div class="brand"><img src="/icon.svg" alt="">Crazy Frogs</div><span id="status" role="status">Connecting…</span><div class="actions"><a href="/">Dashboard</a><button id="full">Full screen</button></div></header>
+<h1 id="job">Bambu Lab A1</h1>
+<section>
+<figure><div id="camera"></div><span id="caption">Connecting to camera…</span></figure>
+<aside>
+<div><small>Progress</small><strong id="pct">—</strong><div class="track"><div id="fill"></div></div></div>
+<div><small>Time remaining</small><strong id="left">—</strong></div>
+<div><small>Estimated finish</small><strong id="finish">—</strong></div>
+</aside>
+</section>
+<footer>
+<div><small>Layer</small><strong id="layer">—</strong></div>
+<div><small>Nozzle</small><strong id="nozzle">—</strong></div>
+<div><small>Bed</small><strong id="bed">—</strong></div>
+<div><small>Local time</small><strong id="clock">—</strong></div>
+</footer>
+</main>
+<link rel="stylesheet" href="wall.css"><script src="wall.js"></script><script src="tv.js"></script>
+</html>

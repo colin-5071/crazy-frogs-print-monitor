@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crazy Frogs · Print monitor</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script><script defer src="monitor.js"></script>
+<link rel="stylesheet" href="studio.css">
+<link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#087e59">
+<link rel="stylesheet" href="tools.css"><script defer src="tools.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<header><div class="wrap line">
+<div class="brand"><svg width="44" height="40" viewBox="0 0 48 42" aria-hidden="true">
+<path fill="#44d88c" stroke="#103a33" stroke-width="2.6" d="M5 17C1 2 18-2 22 8h4C30-2 47 2 43 17c12 24-50 30-38 0Z"/>
+<g fill="#fff" stroke="#103a33" stroke-width="2"><circle cx="13.5" cy="12" r="6.6"/><circle cx="34.5" cy="12" r="6.6"/></g>
+<g fill="#103a33"><circle cx="15" cy="13" r="3"/><circle cx="33" cy="13" r="3"/></g>
+<path d="M15 24q9 9 18 0" fill="none" stroke="#103a33" stroke-width="2.6" stroke-linecap="round"/></svg>Crazy Frogs</div>
+<span class="badge" role="status" id="connection">Connecting…</span>
+</div></header>
+<div class="shell wrap"><nav aria-label="Workspace"><a href="/tv.html">TV display</a></nav><main>
+<div id="alerts" role="status"></div><div id="dashboard">
+<div class="line intro"><h1>Print monitor</h1><small><svg><use href="#clock"/></svg>Last report <span id="report">—</span></small></div>
+<div id="stats" class="cards"></div><section class="panel printer">
+<div class="art"><img src="printer.svg" alt=""></div>
+<div class="info">
+<div class="machine"><h2>Bambu Lab A1</h2><span class="badge" id="state">Waiting for report</span></div>
+<div class="job"><span class="label">Current print</span><strong id="current">—</strong></div>
+<div class="line"><span class="label">Progress</span><b id="percent">—</b></div>
+<progress aria-label="Print progress" max="100" value="0" id="progress"></progress>
+<div class="metrics">
+<div><span class="label"><svg viewBox="0 0 24 24"><path d="M6 3h12v5H6zM4 8h16v5H4zM7 13l4 5h2l4-5M12 21v1"/></svg>Nozzle</span><strong id="nozzle">—</strong></div>
+<div><span class="label"><svg viewBox="0 0 24 24"><path d="M5 13 2 19h20l-3-6M7 10c3-3-3-4 0-7m5 7c3-3-3-4 0-7m5 7c3-3-3-4 0-7"/></svg>Bed</span><strong id="bed">—</strong></div>
+<div><span class="label"><svg><use href="#clock"/></svg>Remaining</span><strong id="remaining">—</strong></div>
+</div></div></section>
+<div id="extra"></div><div id="insights"></div>
+<div class="pair"><section class="panel box"><div class="line"><h2>Live camera</h2><button id="watch" disabled>Start</button></div><div id="feed">Camera off</div></section>
+<section class="panel box"><h2>Temperature</h2><div id="temps"></div></section></div>
+<section class="panel box"><h2>AMS Lite</h2><div id="ams"></div></section></div>
+<section class="panel history" hidden>
+<div class="line top"><div><h2>Print history</h2><p id="summary">Loading history…</p></div>
+<a href="/history.csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</a></div>
+<div class="filters"><input type="search" id="query" placeholder="Search prints" aria-label="Search prints"><select id="result" aria-label="Filter results"><option value="">All results</option><option>Completed</option><option>Failed</option><option>Unknown / stopped</option></select><input type="month" aria-label="Filter month" id="month"></div><div class="scroll"><table><thead><tr><th>Print</th><th>Result</th><th>Hours observed</th><th>Filament (g)</th><th>Est. AUD</th><th>Sale / profit</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" hidden><svg><use href="#layers"/></svg><strong>No recorded prints yet</strong><p>Prints will appear here when they finish or stop.</p></div>
+</section>
+<div id="workspace"></div></main></div>
+<dialog><form id="editor"></form></dialog><div id="invoice"></div></body></html>

@@ -1,0 +1,64 @@
+﻿# Crazy Frogs Print Monitor
+
+A local dashboard for Bambu Lab A1 printers with a TV display, camera, print history, cost estimates and order tracking. The monitor reads printer reports and never sends print controls. This is an independent community project.
+
+## Quick start
+
+Use Node.js 20 or newer and npm on a computer that can reach the printer. Windows is the primary development platform.
+
+1. Clone this repository and open its folder.
+2. Copy `.env.example` to `.env` and enter the printer IP, serial number and LAN access code. Keep this file private.
+3. Install the dependencies and start the server.
+
+```sh
+npm ci
+npm start
+```
+
+Open the [dashboard](http://127.0.0.1:4000) or [TV display](http://127.0.0.1:4000/tv.html) on the monitor computer. Run `npm test` for isolated tests. Restart after changing environment variables.
+
+**Privacy notice.** The local interface has no authentication. Keep the default loopback binding. Timelapse recording is enabled during active prints by default. You can disable it in Settings. The optional AI model is downloaded separately. No camera or business data is needed to run the tests.
+
+## Printer and network
+
+Use one monitor process per data directory. The dashboard reads printer reports over MQTT and requests a JPEG stream on port 6000 during active prints when recording, inspecting, or viewing. It never starts a print. Enable LAN access and live view where supported. Camera access, layers, temperatures, AMS slots, remaining percentages and error codes depend on firmware and reports. The chart retains up to 360 readings in memory. See the recording settings below. Live readings clear when disconnected. The local printer TLS connection accepts self-signed certificates without verification. Use only on a trusted network.
+
+Keep HOST=127.0.0.1. The local dashboard has full access to business records. The separate LAN listener is enabled with LAN_IP set to this PC's home IPv4 address. It accepts paired viewers on the same /24 network. On a trusted home network, open the IP and port on your device, then obtain a single-use code at http://127.0.0.1:4001 on the computer. Use /tv.html for TV-only access. The code expires in five minutes. Sessions expire after 30 days or a server restart. HTTP is unencrypted. Avoid public networks and port forwarding. Keep .env and data private.
+
+## Printing and sales
+
+- In Products, save an exact print filename and estimated grams from your slicer. The first matching product fills grams on future completed jobs. These are estimates, not measurements. Failed or stopped jobs need manual grams.
+- In Print history, use Set price & spool or click the saved price. Enter grams and choose a spool to deduct stock. Changing the assignment moves usage. One spool per job is supported. AMS readings are separate from inventory.
+- Costs use the assigned spool's purchase price per gram or the default rate, plus observed hours times average kW times the electricity rate. Settings changes recalculate historical estimates. Missing weights count only electricity in expense totals. Durations include pauses and offline periods between observed start and end. There is no earlier history import.
+- Print sales and delivered order reports are separate to avoid counting a sale twice. Enter total expenses for each order, including labour and packaging if relevant. Orders form a manual queue. The invoice uses the browser print dialog, including Save as PDF. Notes appear on invoices.
+- Maintenance uses closed print hours. Mark done opens the reminder with a new baseline. Set the next date for date-based reminders and save.
+
+## Alerts and mobile
+
+Settings enables browser notifications on supported secure origins while the dashboard is open. Use Install app or your mobile browser's Add to Home Screen action over HTTPS. The app requires the monitor to be reachable.
+
+Optional background phone alerts use the third-party ntfy.sh service. Install ntfy on your phone and subscribe to a unique, secret topic. Generate a random name with node -p "require('crypto').randomBytes(24).toString('hex')". Set NTFY_TOPIC in .env to that same name and restart. Anyone who knows the topic can read or post messages. When enabled, the server sends print outcomes and printer error codes to ntfy.sh without filenames or customer details. Leave blank to disable.
+
+## Backups
+
+History is in data/history.json and business records in data/studio.json. The server snapshots both on startup and hourly, retaining the latest snapshot for each of up to 30 UTC dates under data/backups. Download a copy from Settings before major changes and store it separately. To restore, stop the server, preserve the existing files, and save the backup's history and studio objects separately as the two JSON files above. Restart the server. Backups exclude .env.
+
+## TV display
+
+Choose TV display or open http://localhost:4000/tv.html on the monitor computer. Connect the TV as a second screen over HDMI, move this window to it, and select Full screen. Press Esc to leave full screen. The page requests a screen wake lock when supported. Check the TV sleep timer and computer power settings for unattended use. The TV camera runs during active jobs. Select Rotate, Camera, Model, Statistics, Queue or Cinema. Use the corner expand button to enlarge the feed. The clock appears when idle. Click an AI notice to dismiss it until the alert clears.
+
+## Recording and inspection
+
+Automatic timelapses and local AI inspection default to on when available. Use Settings to change either. During active jobs (including preparation and pauses), frames are sampled about every 15 seconds. Timelapses are encoded at 12 fps with FFmpeg after the job closes. Download MP4s from Timelapses. Files stay under data/timelapses until manually removed. Recording pauses below 2 GB free. Videos, temporary frames and the AI model are outside the JSON backup. Idle, disconnected and stale feeds are stopped.
+
+The experimental detector checks for unusual images, including possible spaghetti or detached prints. It warns on three consecutive positive model labels and never controls the printer. False alarms and missed failures are possible. Confirm visually. An optional ntfy topic also receives first-layer and anomaly alerts. Images stay local. See https://huggingface.co/Masamsa/3d-print-anomaly-patchcore for the model. A fresh setup needs weights/onnx/model.onnx from revision 485040d510adb26af12ebb8dd443466d54962a50 saved as data/detector.onnx. SHA-256 is 9a1c3c8f389244eb21cc50d51f71feb29b270d25d5445bedf57078c2a9ccbba0.
+
+## Products and orders
+
+Upload a trusted STL or 3MF in Products. Drag to rotate an imported mesh, then save the chosen picture. Sliced 3MF files with an embedded plate picture use that image. Only the picture is retained. Enter the filename exactly as reported by the printer to show it automatically. Add finished units to stock manually. Delivery deducts units for matching product names. Reversing delivery or deleting the delivered order returns its units. Use distinct names for products and customers. Customers groups purchase history by exact name. QR labels contain the invoice number and order ID. Ready orders with no due date or a due date of today or earlier show a pickup reminder. Analytics groups delivered orders by delivery date, falling back to creation date for legacy records.
+
+## Windows and additional printers
+
+For optional Windows startup, create a shortcut in the shell:startup folder with node.exe as the target and the quoted absolute path to supervise.js as its argument. Set the working directory to this project folder. Disable it in Startup Apps if required. Keep the project in place. The supervisor writes data/monitor.log and retries up to five consecutive short-lived failures. Run npm run supervise for supervised startup or npm start for foreground use. To stop a supervised instance, stop the supervisor first and then its server child.
+
+Use the PRINTER_2_ examples in .env.example for a second compatible MQTT printer and repeat through 16. Each has a separate local port and data directory. The local printer picker switches dashboards. The paired network display serves only the primary printer. Camera support requires the A1-style JPEG protocol. Speed is the reported speed multiplier, fan percentages are scaled from 0–15, and filament changes count observed transitions between AMS slots.

@@ -1,0 +1,23 @@
+﻿.brand img{width:44px;height:40px;object-fit:contain}
+.art img{object-fit:contain}
+#insights .cards{margin-bottom:8px}
+#workspace video{display:block;width:min(100%,740px);margin-top:14px;border-radius:12px}
+#workspace .search{width:100%;margin:22px 0}
+#workspace .box>button{margin-right:8px}
+#workspace .box h3:not(:first-child){margin-top:15px}
+.fields label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--green)}
+.pair:has([hidden]){grid-template-columns:1fr}
+:root[data-accent=Blue]{--accent:#2166ce}
+:root[data-accent=Purple]{--accent:#7744be}
+:root[data-accent=Black]{--accent:#222b36}
+:root[data-accent]:not([data-accent=Green]) body{--green:var(--accent)}
+:root[data-accent]:not([data-accent=Green]) nav .selected{background:var(--accent);color:white}
+:root[data-accent]:not([data-accent=Green]) .art{background:color-mix(in srgb,var(--accent) 14%,white)}
+:root[data-accent]:not([data-accent=Green]) progress::-webkit-progress-value{background:var(--accent)}
+.dark .good{color:#056043}
+.dark #percent,.dark .metrics svg{color:#7fe6c7}
+#editor canvas{max-height:270px;object-fit:contain;cursor:grab;touch-action:none}
+@media(min-width:1081px){nav{max-height:95vh;overflow:auto}}
+
+#insights>button{margin-top:12px}

@@ -1,0 +1,31 @@
+﻿[hidden]{display:none!important}
+#layout{padding:1vmin;font:inherit;border-radius:1vmin;background:#203440;color:white;border:0}
+#pane,#screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:radial-gradient(ellipse at 45% 20%,#1b4150,#0b1923);font-size:3.8vmin}
+#pane img{width:100%;height:100%;object-fit:contain}
+#paneTitle{color:#57edb0}
+#screen{position:fixed;z-index:1;pointer-events:none}
+header{position:relative;z-index:3}
+#headline{font-weight:700;font-size:13vmin;letter-spacing:-.5vmin}
+#detail{font-size:4vmin}
+#mascot{width:22vmin;height:22vmin;object-fit:contain;animation:float 5s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-1.5vmin) rotate(4deg)}}
+#screen.Completed{background:radial-gradient(#157350,#062d26)}
+#screen.Completed #mascot{animation:hop .8s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-6vmin) rotate(-9deg)}}
+#screen.Failed{background:radial-gradient(#9d3140,#3a1322)}
+#zoom{position:absolute;right:2vmin;bottom:2vmin}
+#check:not(:empty){position:fixed;bottom:1vmin;left:50%;transform:translateX(-50%);background:#ffce78;color:#321f10;padding:1vmin 3vmin;border-radius:1vmin;z-index:4}
+.running #ring{width:19vmin;height:19vmin;display:grid;place-items:center;background:radial-gradient(closest-side,#142531 87%,transparent 88%),conic-gradient(#57edb0 var(--angle),#304753 0);border-radius:50%;margin:auto;transition:--angle 1s}
+@property --angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.running #pct{font-size:5.6vmin}
+.running aside>div:first-child>small,.running .track{display:none}
+.cinema figure{position:fixed;inset:0;z-index:1}
+.cinema aside{position:fixed;bottom:3vmin;left:3vmin;z-index:2;display:flex;flex-direction:row;align-items:center;gap:3vmin;background:#081620da;padding:1.5vmin}
+.cinema #ring{width:11vmin;height:11vmin}
+.cinema #pct,.cinema aside strong{font-size:3vmin}
+.cinema header{background:#081620b0;padding:1vmin;border-radius:1vmin}
+.brand img{max-height:7vmin;object-fit:contain}
+@media(prefers-reduced-motion:reduce){#mascot,#screen.Completed #mascot{animation:none}}
+@media(max-aspect-ratio:6/5){.running #ring{width:13vmin;height:13vmin}.running #pct{font-size:4vmin}}
+
+#check{cursor:pointer}

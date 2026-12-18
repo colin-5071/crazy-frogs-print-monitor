@@ -1,0 +1,66 @@
+﻿*{box-sizing:border-box}
+body{margin:0;background:#f5f7f9;color:#182532;font:15px/1.45 "Segoe UI",system-ui,sans-serif;--green:#087e59;--border:#e1e7eb;--muted:#607080}
+.wrap{width:min(1100px,92%);margin:auto}
+.line,.brand,.machine,.label,small,a,.badge{display:flex;align-items:center;gap:10px}
+.line{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--border)}
+header .wrap{height:76px}
+.brand{font-size:22px;font-weight:750;letter-spacing:-.8px}
+.badge{font-size:13px;line-height:20px;padding:5px 12px;border-radius:30px;background:#eff3f6;color:#526373;font-weight:600;gap:8px}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.good{background:#e1f8ee;color:var(--green)}
+.warn{background:#fff3dc;color:#955707}
+.bad{background:#ffeded;color:#ad3535}
+.intro{margin:32px 0 21px}
+h1,h2,p{margin:0}
+h1{font-size:32px;letter-spacing:-1.2px}
+h2{font-size:22px;letter-spacing:-.65px}
+small,p,.label{color:var(--muted);font-size:14px;gap:7px}
+.symbols{position:absolute;width:0;height:0}
+svg:not(.brand svg){width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#report{font-weight:500}
+.panel{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 3px 6px #19365105,0 1px 2px #19365105;margin-bottom:26px}
+.printer{display:grid;grid-template-columns:35% 1fr}
+.art{display:grid;place-items:center;background:radial-gradient(#71aa9840 .9px,transparent 1px) center/17px 17px,linear-gradient(140deg,#edf9f5,#ccece1)}
+.art img{width:100%;height:320px}
+.info{min-width:0;padding:28px 36px}
+.machine{gap:14px;flex-wrap:wrap}
+.machine h2{font-size:25px}
+.job{margin:19px 0 16px;overflow-wrap:anywhere}
+.job strong{display:block;font-size:17px;font-weight:600;margin-top:3px}
+#percent{color:var(--green);font-size:17px}
+progress{appearance:none;display:block;border:none;width:100%;height:10px;margin:8px 0 24px;background:#eaf0f1;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eaf0f1}
+progress::-webkit-progress-value{background:#10af79;border-radius:10px}
+progress::-moz-progress-bar{background:#10af79}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);padding-top:21px}
+.metrics div+div{border-left:1px solid var(--border);padding-left:18%}
+.metrics strong{display:block;font-size:22px;margin-top:4px;font-weight:650}
+.metrics svg{color:var(--green)}
+.top{padding:23px 30px}
+p{margin-top:4px}
+a,button{font:600 14px "Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;border-radius:9px;background:var(--green);color:white;padding:11px 16px;border:none;cursor:pointer}
+a:hover,button:hover{background:#056043}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{border-top:1px solid var(--border);padding:16px 14px}
+th{background:#f7f9fa;color:#526271;font-size:13px;white-space:nowrap;padding-block:13px}
+:is(th,td):first-child{padding-left:30px;width:32%;overflow-wrap:anywhere;min-width:170px}
+:is(th,td):last-child{text-align:right;padding-right:30px}
+td:nth-child(4){white-space:nowrap}
+input{width:78px;padding:8px;border:1px solid #cdd7df;border-radius:7px;margin-right:6px}
+button{padding:8px 12px}
+#empty{text-align:center;padding:31px 12px 37px;border-top:1px solid var(--border)}
+#empty svg{display:block;width:44px;height:44px;margin:0 auto 10px;padding:10px;color:var(--green);background:#e8f7f1;border-radius:50%}
+@media(max-width:850px){
+.info{padding:22px}.metrics div+div{padding-left:10%}.printer{grid-template-columns:31% 1fr}}
+@media(max-width:680px){
+header .wrap{height:64px}.brand{font-size:18px;gap:6px}.brand svg{width:34px}
+.badge{font-size:12px;padding:4px 9px}
+.intro{align-items:start;flex-direction:column;gap:2px;margin:20px 0 15px}
+h1{font-size:26px}.printer{display:block}.art img{height:196px}
+.info,.top{padding:18px}.machine h2{font-size:21px}.machine{gap:8px}
+.metrics strong{font-size:17px}.metrics .label{font-size:12px;gap:4px}.metrics svg{width:15px}
+.top{flex-wrap:wrap}a{padding:9px 10px;font-size:13px}p,small{font-size:12px}
+.history:has(#empty:not([hidden])) .scroll{display:none}
+}

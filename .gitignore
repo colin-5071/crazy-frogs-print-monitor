@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+*.log
+*.onnx
+*.mp4
+*.jpg
+*.jpeg
+*.csv
+*.tmp
+*.pem
+*.key
+*.zip
+.DS_Store
+Thumbs.db
