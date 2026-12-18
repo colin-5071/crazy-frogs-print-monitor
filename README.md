@@ -2,6 +2,22 @@
 
 A local dashboard for Bambu Lab A1 printers with a TV display, camera, print history, cost estimates and order tracking. The monitor reads printer reports and never sends print controls. This is an independent community project.
 
+[Quick start](#quick-start) | [Find your printer access code](#find-your-a1-access-code)
+
+## Live print screenshots
+
+These screenshots show the same Bambu Lab A1 print at 16%, on layer 22 of 249. The camera views are cropped and the job name is anonymised. All printer readings are live values captured during the print.
+
+### TV display
+
+![TV display showing the print head over the model, a 16% progress ring and 12 hours 10 minutes remaining](docs/tv-live.png)
+
+### Desktop dashboard
+
+The dashboard shows fan speeds, temperature history and AMS Lite slots alongside the camera. The amber inspection alert prompts a visual check. It does not confirm a failed print.
+
+![Connected dashboard with a live camera, temperature graph, filament changes, AMS Lite colours and an inspection alert](docs/dashboard-live.png)
+
 ## Quick start
 
 Use Node.js 20 or newer and npm on a computer that can reach the printer. Windows is the primary development platform.
